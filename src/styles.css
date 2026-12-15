@@ -1,0 +1,444 @@
+:root {
+  --bg-color-main: rgb(255, 241, 233);
+  --bg-color-sidebar: rgb(89, 89, 192);
+  --bg-form: #ffffff;;
+  --color-form: #0f172a;
+  --label-color-form: #334155;
+  --bg-submit-form: #5356e7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+}
+
+/* ---------- Contenedor principal del formulario ---------- */
+.todo-form-container {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-form);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08),
+              0 2px 8px rgba(15, 23, 42, 0.04);
+  border: 1px solid #e2e8f0;
+}
+
+.todo-form-container h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--color-form);
+}
+
+/* ---------- Grupos de campos ---------- */
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--label-color-form);
+}
+
+/* ---------- Inputs y textarea ---------- */
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--color-form);
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+
+/* ---------- Fila para tiempo límite y prioridad ---------- */
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* ---------- Select de prioridad ---------- */
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+/* ---------- Hint / texto de ayuda ---------- */
+.form-hint {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* ---------- Botón de envío ---------- */
+.btn-submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background: var(--bg-submit-form);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+.btn-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+  opacity: 0.9;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 420px) {
+  .todo-form-container {
+    padding: 24px 18px;
+  }
+}
+
+
+
+
+.layout {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid:
+    "sidebar body" 1fr
+    / 1fr 4fr;
+}
+
+/** SIDEBAR **/
+
+.sidebar { 
+  grid-area: sidebar;
+  background-color: var(--bg-color-sidebar);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#projects-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pos-fixed {
+  position: fixed;
+}
+
+h1 {
+  margin-bottom: 40px;
+  font-size: 3em;
+  width: 100%;
+}
+
+/** MAIN SECTION **/
+
+.body { 
+  grid-area: body;
+  background-color: var(--bg-color-main);
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.project-title {
+  font-size: 3rem;
+  letter-spacing: 1.6px;
+}
+
+/** PROJECTS SIDEBAR **/
+
+.project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: sans-serif;
+  font-weight: 700;
+  padding: 4px;
+  border-radius: 6px 8px;
+}
+
+.project > button {
+  background: none;
+  border: 2px solid var(--color-form);
+  border-radius: 10px;
+  color: rgb(148, 38, 19);
+  font-weight: bolder;
+  width: 28px;
+  height: 28px;
+}
+
+.project > button:hover {
+  cursor: pointer;
+  background-color: var(--color-form);
+}
+
+.project:hover {
+  background-color: rgb(255, 255, 255);
+}
+
+/* ---------- Sección de la lista ---------- */
+.todo-list-section {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 32px;
+}
+
+.todo-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.todo-list-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.todo-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4f46e5;
+  background: #eef2ff;
+  border-radius: 999px;
+}
+
+/* ---------- Contenedor de tarjetas ---------- */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---------- Tarjeta individual ---------- */
+.todo-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #cbd5e1; /* color según prioridad */
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  animation: todoFadeIn 0.25s ease;
+}
+
+.todo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Color del borde izquierdo según prioridad */
+.todo-card[data-priority="baja"] {
+  border-left-color: #22c55e; /* verde */
+}
+
+.todo-card[data-priority="media"] {
+  border-left-color: #f59e0b; /* ámbar */
+}
+
+.todo-card[data-priority="alta"] {
+  border-left-color: #ef4444; /* rojo */
+}
+
+/* ---------- Cabecera de la tarjeta ---------- */
+.todo-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.todo-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* ---------- Badge de prioridad ---------- */
+.todo-priority {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.priority-baja {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.priority-media {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.priority-alta {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+/* ---------- Descripción ---------- */
+.todo-description {
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+.todo-description:empty {
+  display: none;
+}
+
+/* ---------- Pie de la tarjeta ---------- */
+.todo-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.todo-deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.todo-deadline svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ---------- Botón eliminar ---------- */
+.todo-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.todo-delete:hover {
+  color: #ef4444;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* ---------- Estado vacío ---------- */
+.todo-empty {
+  display: none; /* JS lo muestra cuando no hay tareas */
+  text-align: center;
+  padding: 28px 16px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+/* ---------- Animación de entrada ---------- */
+@keyframes todoFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 420px) {
+  .todo-card {
+    padding: 14px;
+  }
+
+  .todo-card-header {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
